@@ -1,0 +1,7 @@
+# Metadata shown in the layout gallery. Every field is optional.
+name = "Classic"
+description = "One column, serif, clean section rules. ATS-friendly and safe for any industry."
+main = "main.tex"
+engine = "auto"          # auto | tectonic | xelatex | lualatex | pdflatex
+photo = false
+tags = ["one column", "ATS-friendly", "serif"]

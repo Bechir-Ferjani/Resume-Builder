@@ -1,0 +1,79 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Your personal data — written once, reused for every resume.
+#
+#  • Copy this file to `profile.toml` (or run `python resume.py init`).
+#  • Fill in what you know. Leave anything else as "" — the agent will ask
+#    you for the missing REQUIRED fields and save your answers here, so you
+#    are never asked twice.
+#  • Put your photo next to this file as photo.jpg / photo.jpeg / photo.png.
+#  • Text is plain text (no LaTeX needed). Multi-line text uses """ ... """.
+#  • Check it any time with:  python resume.py check
+#
+#  REQUIRED: first_name, last_name, email, phone, country (or address),
+#            and at least one [[education]] with institution, start, end.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[identity]
+first_name = ""          # REQUIRED
+last_name = ""           # REQUIRED
+headline = ""            # e.g. "Software Engineer" — the agent may tailor it per job
+date_of_birth = ""       # optional, e.g. "1999-04-21"
+nationality = ""         # optional
+photo = ""               # optional — file name in personal_data/; auto-detected if empty
+summary = """
+"""                      # 2–4 sentences about you; the agent tailors it per job
+
+[contact]
+email = ""               # REQUIRED
+phone = ""               # REQUIRED — local ("20 123 456") or international ("+216 20 123 456")
+phone_prefix = ""        # optional override, e.g. "+216" (otherwise derived from country)
+country = ""             # REQUIRED (or address) — name or ISO code: "Tunisia" / "TN"
+city = ""
+address = ""             # optional street address
+website = ""
+linkedin = ""            # e.g. "linkedin.com/in/your-name"
+github = ""              # e.g. "github.com/your-name"
+
+# One block per school / university. Copy the block to add more.
+[[education]]
+institution = ""         # REQUIRED
+degree = ""              # e.g. "Bachelor's degree", "Engineering degree"
+field = ""               # e.g. "Computer Science"
+location = ""
+start = ""               # REQUIRED — "2019" or "2019-09"
+end = ""                 # REQUIRED — "2023", "2023-06" or "present"
+details = []             # e.g. ["GPA 3.8/4", "Thesis: ..."]
+
+# One block per job / internship. Delete the block if you have none yet.
+[[experience]]
+company = ""
+title = ""
+location = ""
+start = ""
+end = ""                 # or "present"
+highlights = []          # bullet points: what you did and the result
+
+[[projects]]
+name = ""
+link = ""
+description = ""
+tech = []
+
+# Free-form groups:  group name = [items]
+[skills]
+languages = []           # e.g. ["Python", "TypeScript"]
+frameworks = []
+tools = []
+
+[[spoken_languages]]
+name = ""                # e.g. "English"
+level = ""               # e.g. "Fluent (C1)"
+
+[[certifications]]
+name = ""
+issuer = ""
+date = ""
+
+[extra]
+interests = []
+awards = []

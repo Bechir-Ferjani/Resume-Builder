@@ -1,0 +1,141 @@
+%% ─────────────────────────────────────────────────────────────────────────────
+%%  Layout: Sidebar — two columns, round photo, tinted sidebar.
+%%  Engines: Tectonic, XeLaTeX, LuaLaTeX or pdfLaTeX.
+%%
+%%  Photo: put photo.jpg / photo.jpeg / photo.png next to this file
+%%  (`python resume.py new` copies it from personal_data/). Without one, the
+%%  initials in \initials are shown instead.
+%%
+%%  Everything between "CONTENT START" and "CONTENT END" is sample data.
+%% ─────────────────────────────────────────────────────────────────────────────
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,left=1.1cm,right=1.3cm,top=1.3cm,bottom=1.2cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage[default]{sourcesanspro}    % font
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{paracol}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1F5F8B}     % headings, icons
+\definecolor{sidebg}{HTML}{EEF2F6}     % sidebar background
+\definecolor{muted}{HTML}{5A6470}
+
+% Column geometry. The sidebar tint is drawn to match the left column.
+\columnratio{0.31}
+\setlength{\columnsep}{1.1cm}
+\newlength{\sidebarwidth}
+\AtBeginDocument{\setlength{\sidebarwidth}{\dimexpr 1.1cm + 0.31\textwidth - 0.31\columnsep + 0.5\columnsep\relax}}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\color{sidebg}\rule{\sidebarwidth}{\paperheight}}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.08}
+\setlist[itemize]{leftmargin=1.1em, topsep=2pt, itemsep=1.5pt, parsep=0pt, label={\color{accent}\small\textbullet}, before=\raggedright}
+
+% Headings
+\newcommand{\sidesection}[1]{\vspace{12pt}{\color{accent}\bfseries\MakeUppercase{#1}}\par\vspace{-5pt}{\color{accent!40}\rule{\linewidth}{0.6pt}}\par\nointerlineskip\vspace{6pt}}
+\newcommand{\mainsection}[1]{\vspace{10pt}{\Large\color{accent}\bfseries #1}\par\vspace{-5pt}{\color{accent!40}\rule{\linewidth}{0.8pt}}\par\nointerlineskip\vspace{7pt}}
+% \contact{icon}{text}
+\newcommand{\contact}[2]{\makebox[1.3em][l]{\color{accent}#1}\parbox[t]{\dimexpr\linewidth-1.3em}{\raggedright #2}\par\vspace{3pt}}
+% \entry{Role or degree}{Dates}{Organisation}{Location}
+\newcommand{\entry}[4]{%
+  {\bfseries\large #1}\par
+  {\color{accent}#3}\hfill{\small\color{muted}#2}\par
+  \ifx&#4&\else{\small\color{muted}\faMapMarker\ #4}\par\fi\vspace{2pt}}
+% \skillgroup{Group}{items}
+\newcommand{\skillgroup}[2]{{\bfseries #1}\par{\small #2}\par\vspace{5pt}}
+% \lang{Language}{Level}
+\newcommand{\lang}[2]{#1\hfill{\small\color{muted}#2}\par\vspace{2pt}}
+
+% Photo (auto-detected) with initials as a fallback
+\def\photofile{}
+\IfFileExists{photo.jpg}{\renewcommand{\photofile}{photo.jpg}}{}
+\IfFileExists{photo.jpeg}{\renewcommand{\photofile}{photo.jpeg}}{}
+\IfFileExists{photo.png}{\renewcommand{\photofile}{photo.png}}{}
+\newsavebox{\photobox}
+\newcommand{\photo}[2][3.6cm]{% \photo[diameter]{initials}
+  \ifx\photofile\empty
+    \tikz{\fill[accent] (0,0) circle ({#1/2}); \node[white,font=\fontsize{30}{30}\selectfont\bfseries] at (0,0) {#2};}%
+  \else
+    \sbox{\photobox}{\includegraphics[height=#1]{\photofile}}%
+    \ifdim\wd\photobox<#1\sbox{\photobox}{\includegraphics[width=#1]{\photofile}}\fi
+    \tikz{\begin{scope}\clip (0,0) circle ({#1/2}); \node at (0,0) {\usebox{\photobox}};\end{scope}
+          \draw[white,line width=2.5pt] (0,0) circle ({#1/2});}%
+  \fi}
+
+\begin{document}
+%% ============================== CONTENT START ===============================
+\begin{paracol}{2}
+
+% ── Left column (sidebar) ───────────────────────────────────────────────────
+\begin{center}\photo{AM}\end{center}
+
+\sidesection{Contact}
+\contact{\faPhone}{+33 6 00 00 00 00}
+\contact{\faEnvelope}{\href{mailto:alex.martin@example.com}{alex.martin@example.com}}
+\contact{\faMapMarker}{Paris, France}
+\contact{\faLinkedin}{\href{https://linkedin.com/in/alex-martin}{in/alex-martin}}
+\contact{\faGithub}{\href{https://github.com/alex-martin}{alex-martin}}
+
+\sidesection{Skills}
+\skillgroup{Languages}{Python, Go, TypeScript, SQL}
+\skillgroup{Frameworks}{Django, FastAPI, React}
+\skillgroup{Cloud \& DevOps}{Docker, Kubernetes, AWS, Terraform}
+
+\sidesection{Languages}
+\lang{French}{Native}
+\lang{English}{Fluent (C1)}
+\lang{Spanish}{Intermediate (B1)}
+
+\sidesection{Interests}
+{\small Trail running, open-source, chess}
+
+% ── Right column (main) ─────────────────────────────────────────────────────
+\switchcolumn
+
+{\fontsize{30}{34}\selectfont\bfseries Alex Martin}\par\vspace{4pt}
+{\Large\color{accent} Software Engineer}\par
+
+\mainsection{Profile}
+Backend-focused software engineer with 4 years of experience building reliable APIs and data
+pipelines in Python and Go. Comfortable owning features end to end, from design to production
+monitoring, and mentoring junior developers.
+
+\mainsection{Experience}
+\entry{Software Engineer}{Mar 2022 -- Present}{Northwind Analytics}{Paris, France}
+\begin{itemize}
+  \item Designed a Go ingestion service handling 40k events/s, cutting cloud costs by 30\%.
+  \item Led the migration of 12 services to Kubernetes with zero customer-facing downtime.
+  \item Mentored three junior engineers; introduced review guidelines adopted team-wide.
+\end{itemize}
+\vspace{6pt}
+\entry{Junior Developer}{Sep 2020 -- Feb 2022}{Contoso Labs}{Lyon, France}
+\begin{itemize}
+  \item Built REST endpoints in Django for a B2B platform used by 200+ companies.
+  \item Raised test coverage from 45\% to 85\% and set up CI with GitHub Actions.
+\end{itemize}
+
+\mainsection{Education}
+\entry{Master's in Computer Science}{2018 -- 2020}{Université Example}{Paris, France}
+{\small Thesis: Stream processing for IoT telemetry. Graduated with honours.}\par\vspace{6pt}
+\entry{Bachelor's in Mathematics \& Computer Science}{2015 -- 2018}{Université Example}{}
+
+\mainsection{Projects}
+{\bfseries tinyqueue} {\small\color{muted}-- Python, PostgreSQL}\par
+A lightweight job queue backed by PostgreSQL; 1.2k GitHub stars.\par\vspace{5pt}
+{\bfseries trailmap} {\small\color{muted}-- React, Leaflet, FastAPI}\par
+Hiking route planner with offline maps and elevation profiles.
+
+\end{paracol}
+%% =============================== CONTENT END ================================
+\end{document}

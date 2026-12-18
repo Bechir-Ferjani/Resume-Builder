@@ -1,0 +1,21 @@
+# Portable tools (re-created by `python resume.py setup`)
+/tools/
+
+# Build artifacts
+_build/
+.preview-build/
+*.aux
+*.log
+*.out
+*.xdv
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+__pycache__/
+layouts/gallery.html
+
+# Personal data — uncomment to keep it out of git
+# (a cloud agent working from your GitHub repo then won't see it)
+# /personal_data/profile.toml
+# /personal_data/photo.*
+# /resumes/

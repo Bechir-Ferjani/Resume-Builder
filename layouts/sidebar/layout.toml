@@ -1,0 +1,7 @@
+# Metadata shown in the layout gallery. Every field is optional.
+name = "Sidebar"
+description = "Two columns with a tinted sidebar for contact, skills and languages, plus a round photo."
+main = "main.tex"
+engine = "auto"          # auto | tectonic | xelatex | lualatex | pdflatex
+photo = true
+tags = ["two columns", "modern", "sans-serif"]

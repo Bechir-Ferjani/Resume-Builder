@@ -1,0 +1,102 @@
+%% ─────────────────────────────────────────────────────────────────────────────
+%%  Layout: Classic — one column, ATS-friendly, no photo.
+%%  Engines: Tectonic, XeLaTeX, LuaLaTeX or pdfLaTeX.
+%%
+%%  Everything between "CONTENT START" and "CONTENT END" is sample data that the
+%%  agent (or you) replaces. The preamble only defines the look — change colors,
+%%  margins or fonts there.
+%% ─────────────────────────────────────────────────────────────────────────────
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,left=1.8cm,right=1.8cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage{XCharter}                  % font; try {lmodern} or {sourcesanspro}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1F4E79}     % main color
+\definecolor{muted}{HTML}{555555}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+
+% Section headings: small caps + rule
+\titleformat{\section}{\large\scshape\bfseries\color{accent}}{}{0pt}{}[\vspace{-0.2ex}{\color{accent!60}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{2.2ex}{1.2ex}
+
+\setlist[itemize]{leftmargin=1.3em, topsep=2pt, itemsep=1pt, parsep=0pt, label={\color{accent}\textbullet}}
+
+% \entry{Role or degree}{Dates}{Organisation}{Location}
+\newcommand{\entry}[4]{%
+  {\bfseries #1}\hfill{\small\color{muted}#2}\par
+  {\itshape #3}\hfill{\small\itshape\color{muted}#4}\par\vspace{1pt}}
+% \project{Name}{link or tech}{description}
+\newcommand{\project}[3]{{\bfseries #1}\hfill{\small\color{muted}#2}\par #3\par\vspace{4pt}}
+% \skill{Group}{items}
+\newcommand{\skill}[2]{{\bfseries #1:} #2\par}
+\newcommand{\sep}{\quad{\color{accent!50}\textbar}\quad}
+
+\begin{document}
+%% ============================== CONTENT START ===============================
+
+% ── Header ───────────────────────────────────────────────────────────────────
+\begin{center}
+  {\fontsize{26}{30}\selectfont\bfseries Alex Martin}\par\vspace{4pt}
+  {\large\color{accent} Software Engineer}\par\vspace{6pt}
+  {\small
+    \faPhone\ +33 6 00 00 00 00\sep
+    \faEnvelope\ \href{mailto:alex.martin@example.com}{alex.martin@example.com}\sep
+    \faMapMarker\ Paris, France\par\vspace{2pt}
+    \faLinkedin\ \href{https://linkedin.com/in/alex-martin}{linkedin.com/in/alex-martin}\sep
+    \faGithub\ \href{https://github.com/alex-martin}{github.com/alex-martin}}
+\end{center}
+
+\section{Profile}
+Backend-focused software engineer with 4 years of experience building reliable APIs and data
+pipelines in Python and Go. Comfortable owning features end to end, from design to production
+monitoring, and mentoring junior developers.
+
+\section{Experience}
+\entry{Software Engineer}{Mar 2022 -- Present}{Northwind Analytics}{Paris, France}
+\begin{itemize}
+  \item Designed a Go ingestion service handling 40k events/s, cutting cloud costs by 30\%.
+  \item Led the migration of 12 services to Kubernetes with zero customer-facing downtime.
+  \item Mentored three junior engineers; introduced code review guidelines adopted team-wide.
+\end{itemize}
+\vspace{4pt}
+\entry{Junior Developer}{Sep 2020 -- Feb 2022}{Contoso Labs}{Lyon, France}
+\begin{itemize}
+  \item Built REST endpoints in Django for a B2B platform used by 200+ companies.
+  \item Raised test coverage from 45\% to 85\% and set up CI with GitHub Actions.
+\end{itemize}
+
+\section{Education}
+\entry{Master's degree in Computer Science}{2018 -- 2020}{Université Example}{Paris, France}
+\begin{itemize}
+  \item Thesis: Stream processing for IoT telemetry. Graduated with honours.
+\end{itemize}
+\vspace{4pt}
+\entry{Bachelor's degree in Mathematics \& Computer Science}{2015 -- 2018}{Université Example}{Paris, France}
+
+\section{Projects}
+\project{tinyqueue}{github.com/alex-martin/tinyqueue}{A lightweight job queue for Python backed by PostgreSQL; 1.2k GitHub stars.}
+\project{trailmap}{React, Leaflet, FastAPI}{Hiking route planner with offline maps and elevation profiles.}
+
+\section{Skills}
+\skill{Languages}{Python, Go, TypeScript, SQL}
+\skill{Frameworks}{Django, FastAPI, React}
+\skill{Tools}{PostgreSQL, Docker, Kubernetes, AWS, Terraform, Git}
+
+\section{Languages}
+French (native)\sep English (fluent, C1)\sep Spanish (intermediate, B1)
+
+%% =============================== CONTENT END ================================
+\end{document}
