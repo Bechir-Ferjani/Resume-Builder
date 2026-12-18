@@ -1,0 +1,14 @@
+LaTeX Resume Builder
+Copyright 2026 Bechir Ferjani
+
+Created by Bechir Ferjani
+GitHub:  https://github.com/bechir-ferjani
+Contact: bechir_ferjani@yahoo.fr
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+If you redistribute this project or build a product on it, the Apache License
+requires you to include this NOTICE file (or its contents) with it.
+
+Resumes produced with this tool (the .tex files written into resumes/ and the
+PDFs built from them) belong to the person they describe. They do not need to
+credit this project.

@@ -73,3 +73,23 @@ uncomment the lines in `.gitignore`.
 ## Requirements
 
 Python 3.11+ (standard library only). Downloading Tectonic and the first build need internet access.
+
+## License
+
+Created by [Bechir Ferjani](https://github.com/bechir-ferjani). Licensed under the
+[Apache License 2.0](LICENSE).
+
+You can use, modify, and sell this project or products built on it. If you redistribute it or
+ship something based on it, include the [`NOTICE`](NOTICE) file, which credits the author, and
+mark the files you changed.
+
+**Your resumes are yours.** The `.tex` files and PDFs this tool generates for you don't need to
+credit this project.
+
+**Third-party parts** (not included in this repository; downloaded by `setup` into `tools/`):
+
+- [Tectonic](https://github.com/tectonic-typesetting/tectonic): MIT license.
+- [PyMuPDF](https://github.com/pymupdf/PyMuPDF) (only with `setup --previews`): AGPL-3.0. If you
+  redistribute a bundle that includes `tools/pylibs`, the AGPL applies to that bundle.
+- Layouts you add from the internet keep their own licenses. Check them before you redistribute
+  them.
